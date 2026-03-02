@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-gallery-950 text-gallery-100 antialiased;
+  }
+
+  ::selection {
+    @apply bg-accent/30 text-white;
+  }
+}
+
+@layer components {
+  .section-container {
+    @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-padding {
+    @apply py-16 sm:py-20 lg:py-24;
+  }
+
+  .heading-xl {
+    @apply text-4xl sm:text-5xl lg:text-6xl font-light tracking-tight;
+  }
+
+  .heading-lg {
+    @apply text-3xl sm:text-4xl font-light tracking-tight;
+  }
+
+  .heading-md {
+    @apply text-2xl sm:text-3xl font-light tracking-tight;
+  }
+
+  .body-lg {
+    @apply text-lg sm:text-xl text-gallery-400 font-light leading-relaxed;
+  }
+
+  .body-md {
+    @apply text-base text-gallery-400 font-light leading-relaxed;
+  }
+}
+
+@layer utilities {
+  .masonry-grid {
+    columns: 1;
+    column-gap: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .masonry-grid {
+      columns: 2;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .masonry-grid {
+      columns: 3;
+    }
+  }
+
+  .masonry-item {
+    break-inside: avoid;
+    margin-bottom: 1rem;
+  }
+}
